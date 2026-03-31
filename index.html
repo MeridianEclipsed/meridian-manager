@@ -412,6 +412,97 @@ footer .disclaimer {
   line-height: 1.5;
 }
 
+/* === CONTACT FORM === */
+.contact {
+  padding: 56px 0 48px;
+  border-top: 1px solid var(--parchment);
+}
+.contact-form {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.form-row {
+  margin-bottom: 16px;
+}
+.form-row label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bark);
+  margin-bottom: 6px;
+}
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--bark);
+  background: var(--linen);
+  border: 1px solid var(--parchment);
+  border-radius: 4px;
+  padding: 12px 14px;
+  transition: border-color 0.2s;
+}
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--leaf-mid);
+  background: #fff;
+}
+.form-row textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.form-row select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.form-submit {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--leaf);
+  border: none;
+  padding: 14px 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+.form-submit:hover { background: var(--leaf-mid); }
+.form-note {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+.form-success h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--leaf);
+  margin-bottom: 8px;
+}
+.form-success p {
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--resin);
+}
+
 /* === RESPONSIVE === */
 @media (max-width: 640px) {
   .launch-card { padding: 28px 20px; }
@@ -432,7 +523,7 @@ footer .disclaimer {
     <div class="wordmark">MeridianEclipsed LLC</div>
     <h1>Meridian Manager</h1>
     <p class="tagline">&ldquo;When the ceiling becomes the floor.&rdquo;</p>
-    <a href="mailto:Marie@MeridianEclipsed.com?subject=Pricing%20Inquiry" class="hero-cta">Book a Consultation</a>
+    <a href="#contact" class="hero-cta">Book a Consultation</a>
   </div>
 </header>
 
@@ -472,7 +563,7 @@ footer .disclaimer {
       </div>
       <p class="launch-terms"><strong>Payment terms:</strong> 50% deposit required to begin. Balance due on delivery.</p>
       <p class="launch-note">Website tiers and AI services available as add-ons to the Launch Package.</p>
-      <a href="mailto:Marie@MeridianEclipsed.com?subject=Launch%20Package%20Inquiry" class="launch-cta">Get Started</a>
+      <a href="#contact" class="launch-cta">Get Started</a>
     </div>
   </div>
 </section>
@@ -718,7 +809,61 @@ footer .disclaimer {
   <div class="container">
     <div class="founding-card">
       <h3>Founding Client Program</h3>
-      <p>Meridian Manager is currently accepting a limited number of founding clients at preferred rates in exchange for a documented testimonial, case study participation, and two referral introductions. Founding client engagements are priced individually based on scope. <a href="mailto:Marie@MeridianEclipsed.com?subject=Founding%20Client%20Inquiry">Inquire directly</a> to discuss eligibility.</p>
+      <p>Meridian Manager is currently accepting a limited number of founding clients at preferred rates in exchange for a documented testimonial, case study participation, and two referral introductions. Founding client engagements are priced individually based on scope. <a href="#contact">Inquire directly</a> to discuss eligibility.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label">Get in Touch</div>
+    <h2>Book a Consultation</h2>
+    <div class="contact-form">
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="b0a19036-c4da-4bb5-8e47-6618a760e045">
+        <input type="hidden" name="subject" value="New inquiry from Meridian Manager pricing page">
+        <input type="hidden" name="from_name" value="Meridian Manager Website">
+        <input type="hidden" name="redirect" value="">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-row">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 555-5555">
+        </div>
+        <div class="form-row">
+          <label for="interest">What are you interested in?</label>
+          <select id="interest" name="interest">
+            <option value="">Select one...</option>
+            <option value="Launch Package">Launch Package ($1,197)</option>
+            <option value="One-Page Website">One-Page Website</option>
+            <option value="Website + Lead Pipeline">Website + Lead Pipeline</option>
+            <option value="Full Pipeline & Automation">Full Pipeline &amp; Automation</option>
+            <option value="AI Workflow Audit">AI Workflow Audit &amp; Setup</option>
+            <option value="AI Training">AI Business Optimization Training</option>
+            <option value="Bookkeeping">Monthly Bookkeeping</option>
+            <option value="General Consulting">General Consulting</option>
+            <option value="Founding Client Program">Founding Client Program</option>
+            <option value="Not sure yet">Not sure yet &mdash; just want to talk</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="message">Tell me a little about your business</label>
+          <textarea id="message" name="message" placeholder="What do you do, how long have you been at it, and what's the biggest headache right now?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Inquiry</button>
+        <p class="form-note">You&rsquo;ll hear back within one business day.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <h3>Got it.</h3>
+        <p>I&rsquo;ll be in touch within one business day. &mdash; Marie</p>
+      </div>
     </div>
   </div>
 </section>
@@ -733,5 +878,23 @@ footer .disclaimer {
   </div>
 </footer>
 
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = this;
+  const data = new FormData(form);
+  fetch(form.action, { method: 'POST', body: data })
+    .then(r => r.json())
+    .then(d => {
+      if (d.success) {
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        alert('Something went wrong. Please email Marie@MeridianEclipsed.com directly.');
+      }
+    })
+    .catch(() => alert('Something went wrong. Please email Marie@MeridianEclipsed.com directly.'));
+});
+</script>
 </body>
 </html>
