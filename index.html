@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Manager — Pricing &amp; Services</title>
+<meta name="description" content="Meridian Manager builds the operational and financial infrastructure small businesses need to grow. Bookkeeping, admin systems, digital presence, and AI-powered workflow tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #FFFDF7;
+  --linen: #FAF4E8;
+  --parchment: #F5EDD9;
+  --leaf-pale: #EAF2EC;
+  --tan: #FDF6E3;
+  --blue-light: #E8F4F8;
+  --ink: #1C1C1C;
+  --bark: #3D2B1F;
+  --resin: #6B4226;
+  --muted: #6B7280;
+  --amber: #C17F3A;
+  --honey: #E8A44A;
+  --leaf: #2E5339;
+  --leaf-mid: #4A7C59;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--bark);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === LAYOUT === */
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+/* === HEADER === */
+header {
+  background: var(--leaf);
+  padding: 48px 0 40px;
+  text-align: center;
+}
+.wordmark {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+}
+header h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 24px;
+}
+.hero-cta {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  background: var(--honey);
+  padding: 12px 32px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.hero-cta:hover { background: var(--amber); color: #fff; }
+
+/* === SECTION TITLES === */
+.section-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--leaf-mid);
+  margin-bottom: 8px;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+/* === INTRO === */
+.intro {
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--parchment);
+}
+.intro p {
+  font-size: 19px;
+  color: var(--bark);
+  max-width: 720px;
+}
+
+/* === LAUNCH PACKAGE === */
+.launch {
+  padding: 56px 0 48px;
+}
+.launch-card {
+  background: var(--leaf-pale);
+  border: 2px solid var(--leaf);
+  border-radius: 8px;
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.launch-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--leaf), var(--leaf-mid), var(--amber));
+}
+.launch-card h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--leaf);
+  margin-bottom: 8px;
+}
+.launch-subtitle {
+  font-size: 17px;
+  color: var(--resin);
+  margin-bottom: 24px;
+}
+.launch-items {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  margin-bottom: 28px;
+}
+.launch-items li {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--bark);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.5;
+}
+.launch-items li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--leaf-mid);
+  font-weight: 700;
+}
+.pricing-block {
+  background: #fff;
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 24px;
+}
+.price-value {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--leaf);
+}
+.price-note {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+}
+.price-original {
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.save-badge {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--tan);
+  border: 1px solid var(--honey);
+  border-radius: 4px;
+  padding: 4px 12px;
+}
+.launch-terms {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--resin);
+  margin-bottom: 6px;
+}
+.launch-note {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+.launch-cta {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--leaf);
+  padding: 12px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.launch-cta:hover { background: var(--leaf-mid); }
+
+/* === A LA CARTE === */
+.alacarte {
+  padding: 56px 0 48px;
+  border-top: 1px solid var(--parchment);
+}
+.category-group { margin-bottom: 32px; }
+.category-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--leaf-mid);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--parchment);
+  margin-bottom: 8px;
+}
+details {
+  border-bottom: 1px solid var(--parchment);
+}
+details:last-child { border-bottom: none; }
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  gap: 12px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: '+';
+  font-family: var(--sans);
+  font-size: 18px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+details[open] summary::after {
+  content: '\2212';
+  color: var(--leaf-mid);
+}
+.svc-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--bark);
+  flex: 1;
+}
+.svc-price {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.svc-detail {
+  padding: 0 0 16px;
+}
+.svc-problem {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--resin);
+  margin-bottom: 6px;
+}
+.svc-desc {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* === ONGOING === */
+.ongoing {
+  padding: 48px 0;
+  border-top: 1px solid var(--parchment);
+}
+.ongoing-grid {
+  display: grid;
+  gap: 12px;
+}
+.ongoing-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 20px;
+  background: var(--linen);
+  border-radius: 6px;
+  gap: 16px;
+}
+.ongoing-item .svc-name { font-size: 16px; }
+.ongoing-item .svc-price { font-size: 13px; }
+.ongoing-note {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 400px;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* === FOUNDING === */
+.founding {
+  padding: 48px 0;
+  border-top: 1px solid var(--parchment);
+}
+.founding-card {
+  background: var(--blue-light);
+  border-left: 4px solid var(--leaf-mid);
+  border-radius: 0 6px 6px 0;
+  padding: 28px 32px;
+}
+.founding-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--leaf);
+  margin-bottom: 10px;
+}
+.founding-card p {
+  font-size: 16px;
+  color: var(--bark);
+  line-height: 1.6;
+}
+.founding-card a {
+  color: var(--leaf-mid);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* === FOOTER === */
+footer {
+  background: var(--leaf);
+  padding: 40px 0;
+  text-align: center;
+}
+footer .brand {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+footer .email a {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--honey);
+  text-decoration: none;
+}
+footer .email a:hover { text-decoration: underline; }
+footer .footer-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(255,255,255,0.6);
+  margin: 16px 0;
+}
+footer .disclaimer {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+  .launch-card { padding: 28px 20px; }
+  .launch-items { grid-template-columns: 1fr; }
+  .pricing-block { flex-direction: column; gap: 8px; }
+  .ongoing-item { flex-direction: column; gap: 4px; }
+  .ongoing-note { text-align: left; max-width: none; }
+  header { padding: 36px 0 32px; }
+  .container { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="wordmark">MeridianEclipsed LLC</div>
+    <h1>Meridian Manager</h1>
+    <p class="tagline">&ldquo;When the ceiling becomes the floor.&rdquo;</p>
+    <a href="mailto:Marie@MeridianEclipsed.com?subject=Pricing%20Inquiry" class="hero-cta">Book a Consultation</a>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="container">
+    <p>Meridian Manager builds the operational and financial infrastructure small businesses need to grow &mdash; bookkeeping, admin systems, digital presence, and AI-powered workflow tools. We work with early-stage service businesses who are ready to run their business instead of being run by it.</p>
+  </div>
+</section>
+
+<!-- LAUNCH PACKAGE -->
+<section class="launch">
+  <div class="container">
+    <div class="section-label">Featured</div>
+    <h2>Launch Package</h2>
+    <div class="launch-card">
+      <h3>Everything You Need to Launch Professionally</h3>
+      <p class="launch-subtitle">Delivered in 2 to 3 weeks. One package. No gaps.</p>
+      <ul class="launch-items">
+        <li>Business Account Audit &amp; Access Cleanup</li>
+        <li>Domain Registration &amp; DNS Configuration</li>
+        <li>Professional Email Setup (Google Workspace)</li>
+        <li>Job Costing Sheet</li>
+        <li>Service Agreement Template</li>
+        <li>Client Intake Form</li>
+        <li>Quoting Workflow</li>
+        <li>Invoice &amp; Payment Collection Setup</li>
+        <li>Scheduling System Setup</li>
+        <li>One-Page Website</li>
+        <li>Handoff Documentation &amp; Training Guide</li>
+      </ul>
+      <div class="pricing-block">
+        <span class="price-value">$1,197</span>
+        <span class="price-note">+ domain cost</span>
+        <span class="price-original">$1,492 &agrave; la carte value</span>
+        <span class="save-badge">Save $295</span>
+      </div>
+      <p class="launch-terms"><strong>Payment terms:</strong> 50% deposit required to begin. Balance due on delivery.</p>
+      <p class="launch-note">Website tiers and AI services available as add-ons to the Launch Package.</p>
+      <a href="mailto:Marie@MeridianEclipsed.com?subject=Launch%20Package%20Inquiry" class="launch-cta">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- A LA CARTE SERVICES -->
+<section class="alacarte">
+  <div class="container">
+    <div class="section-label">Services</div>
+    <h2>&Agrave; La Carte</h2>
+
+    <!-- Foundation -->
+    <div class="category-group">
+      <div class="category-label">Foundation</div>
+      <details>
+        <summary>
+          <span class="svc-name">Business Account Audit &amp; Access Cleanup</span>
+          <span class="svc-price">$200</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">You shouldn&rsquo;t be locked out of your own business.</p>
+          <p class="svc-desc">Review and recover access to all existing accounts, identify what&rsquo;s missing, document everything in one place.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Domain Registration &amp; DNS Configuration</span>
+          <span class="svc-price">$99 + domain</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Your business name should be yours on the internet.</p>
+          <p class="svc-desc">Register your professional domain and configure it correctly so email and web presence work from day one.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Professional Email Setup (Google Workspace)</span>
+          <span class="svc-price">$99</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Free email addresses cost you credibility.</p>
+          <p class="svc-desc">Branded professional email so every client interaction reinforces your business, not your personal Gmail.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Handoff Documentation &amp; Training Guide</span>
+          <span class="svc-price">$99</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">A system you don&rsquo;t understand is a system you won&rsquo;t use.</p>
+          <p class="svc-desc">Plain-language documentation of everything built so you can operate, update, and explain it yourself.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Operations -->
+    <div class="category-group">
+      <div class="category-label">Operations</div>
+      <details>
+        <summary>
+          <span class="svc-name">Job Costing Sheet</span>
+          <span class="svc-price">$99</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Staying busy isn&rsquo;t the same as making money.</p>
+          <p class="svc-desc">A simple calculator showing your true cost per job so you always know your floor before you quote.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Service Agreement Template</span>
+          <span class="svc-price">$99</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Verbal agreements don&rsquo;t hold up.</p>
+          <p class="svc-desc">Plain-language contract covering scope, payment terms, late fees, change orders, and photo documentation.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Client Intake Form</span>
+          <span class="svc-price">$99</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Stop losing leads because follow-up falls through the cracks.</p>
+          <p class="svc-desc">Structured intake form that captures every new inquiry consistently so nothing gets missed.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Quoting Workflow</span>
+          <span class="svc-price">$99</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Guessing on price costs you money or costs you jobs.</p>
+          <p class="svc-desc">A repeatable system for generating professional quotes quickly and consistently, every time.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Invoice &amp; Payment Collection Setup</span>
+          <span class="svc-price">$150</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Getting paid shouldn&rsquo;t be harder than doing the work.</p>
+          <p class="svc-desc">Full invoicing and payment collection setup so clients pay professionally and every transaction is recorded.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Scheduling System Setup</span>
+          <span class="svc-price">$99</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Phone tag is not a booking system.</p>
+          <p class="svc-desc">Self-booking link connected to your calendar so clients schedule themselves and you control your time.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Digital Presence -->
+    <div class="category-group">
+      <div class="category-label">Digital Presence</div>
+      <details>
+        <summary>
+          <span class="svc-name">One-Page Website</span>
+          <span class="svc-price">$350</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">If they can&rsquo;t find you online they&rsquo;ll find someone else.</p>
+          <p class="svc-desc">Clean professional one-page site covering services, service area, and contact &mdash; built to convert visitors into calls.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">One-Page Website + Lead Pipeline</span>
+          <span class="svc-price">$500</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Every lead you don&rsquo;t follow up within an hour goes to your competitor.</p>
+          <p class="svc-desc">Everything in the one-page site plus contact form, automated lead acknowledgment, and follow-up sequence.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Full Pipeline &amp; Automation</span>
+          <span class="svc-price">$750</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Your business should follow up even when you&rsquo;re on a job.</p>
+          <p class="svc-desc">Multi-step automated follow-up, CRM-style lead tracking, booking integration, and payment link. Built to run without you.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- AI & Consulting -->
+    <div class="category-group">
+      <div class="category-label">AI &amp; Consulting</div>
+      <details>
+        <summary>
+          <span class="svc-name">AI Workflow Audit &amp; Setup</span>
+          <span class="svc-price">$399</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">You&rsquo;re doing in three hours what AI could do in three minutes.</p>
+          <p class="svc-desc">One working session identifying 3&ndash;5 repeatable tasks to automate or optimize. Workflows built live, written summary delivered.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">AI Business Optimization Training</span>
+          <span class="svc-price">$199/session</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Your competitors are already using these tools.</p>
+          <p class="svc-desc">Structured 90-minute training on a specific AI application &mdash; communication, documents, research, scheduling, or bookkeeping automation. Includes one-page reference guide.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">Contract Readiness Consultation</span>
+          <span class="svc-price">$250 flat</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Walking into a meeting unprepared is expensive.</p>
+          <p class="svc-desc">LLC audit, pre-meeting prep, meeting attendance as your Operations Manager, written debrief of outcomes and next steps.</p>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="svc-name">General Consulting</span>
+          <span class="svc-price">$50/hr</span>
+        </summary>
+        <div class="svc-detail">
+          <p class="svc-problem">Sometimes you just need someone who knows what they&rsquo;re doing.</p>
+          <p class="svc-desc">Direct access for questions, decisions, and problem-solving on your business. One-hour minimum.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ONGOING SERVICES -->
+<section class="ongoing">
+  <div class="container">
+    <div class="section-label">Monthly</div>
+    <h2>Ongoing Services</h2>
+    <div class="ongoing-grid">
+      <div class="ongoing-item">
+        <span class="svc-name">Monthly Bookkeeping Reconciliation</span>
+        <span class="svc-price">$100/month</span>
+      </div>
+      <div class="ongoing-item">
+        <span class="svc-name">Extended Bookkeeping &mdash; Receipt Tracking &amp; Financial Research</span>
+        <span class="ongoing-note">Transaction research, receipt tracking, and financial deep dive beyond standard reconciliation</span>
+      </div>
+      <div class="ongoing-item" style="padding-left: 40px; background: var(--cream);">
+        <span class="svc-name" style="font-size: 14px; color: var(--resin);">&uarr; Base + hourly</span>
+        <span class="svc-price">$100/mo + $50/hr</span>
+      </div>
+      <div class="ongoing-item">
+        <span class="svc-name">Priority Access Retainer</span>
+        <span class="ongoing-note">On-call availability, guaranteed response time, meeting attendance priority</span>
+      </div>
+      <div class="ongoing-item" style="padding-left: 40px; background: var(--cream);">
+        <span class="svc-name" style="font-size: 14px; color: var(--resin);">Scoped per engagement</span>
+        <span class="svc-price">TBD</span>
+      </div>
+      <div class="ongoing-item">
+        <span class="svc-name">Additional Website Pages</span>
+        <span class="svc-price">$150 each</span>
+      </div>
+      <div class="ongoing-item">
+        <span class="svc-name">Ongoing Admin Support</span>
+        <span class="svc-price">$50/hr, 1-hr min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDING CLIENT PROGRAM -->
+<section class="founding">
+  <div class="container">
+    <div class="founding-card">
+      <h3>Founding Client Program</h3>
+      <p>Meridian Manager is currently accepting a limited number of founding clients at preferred rates in exchange for a documented testimonial, case study participation, and two referral introductions. Founding client engagements are priced individually based on scope. <a href="mailto:Marie@MeridianEclipsed.com?subject=Founding%20Client%20Inquiry">Inquire directly</a> to discuss eligibility.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="brand">Meridian Manager &mdash; MeridianEclipsed LLC</div>
+    <p class="email"><a href="mailto:Marie@MeridianEclipsed.com">Marie@MeridianEclipsed.com</a></p>
+    <p class="footer-tagline">&ldquo;When the ceiling becomes the floor. That&rsquo;s MeridianEclipsed.&rdquo;</p>
+    <p class="disclaimer">All prices subject to scope confirmation. A brief consultation precedes every engagement.</p>
+  </div>
+</footer>
+
+</body>
+</html>
